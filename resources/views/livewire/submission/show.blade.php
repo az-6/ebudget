@@ -115,32 +115,22 @@ new class extends Component {
                     @if($submission->status === 'Diajukan' || $submission->status === 'Diproses')
                     <div class="flex items-center gap-2">
                         @if($submission->status === 'Diajukan')
-                        <flux:button 
-                            size="sm" 
-                            wire:click="process"
-                            wire:confirm="Proses pengajuan ini?"
-                        >
-                            Proses
-                        </flux:button>
+                        <flux:modal.trigger name="process-submission">
+                            <flux:button size="sm">
+                                Proses
+                            </flux:button>
+                        </flux:modal.trigger>
                         @endif
-                        <flux:button 
-                            size="sm" 
-                            variant="primary"
-                            icon="check"
-                            wire:click="approve"
-                            wire:confirm="Setujui pengajuan ini?"
-                        >
-                            Setujui
-                        </flux:button>
-                        <flux:button 
-                            size="sm" 
-                            variant="danger"
-                            icon="x-mark"
-                            wire:click="reject"
-                            wire:confirm="Tolak pengajuan ini?"
-                        >
-                            Tolak
-                        </flux:button>
+                        <flux:modal.trigger name="approve-submission">
+                            <flux:button size="sm" variant="primary" icon="check">
+                                Setujui
+                            </flux:button>
+                        </flux:modal.trigger>
+                        <flux:modal.trigger name="reject-submission">
+                            <flux:button size="sm" variant="danger" icon="x-mark">
+                                Tolak
+                            </flux:button>
+                        </flux:modal.trigger>
                     </div>
                     @endif
                 @endif
@@ -295,4 +285,66 @@ new class extends Component {
             </div>
         </div>
     </div>
+
+    <!-- Process Modal -->
+    <flux:modal name="process-submission" class="space-y-6">
+        <div>
+            <flux:heading size="lg">Proses Pengajuan Dana</flux:heading>
+            <flux:subheading>
+                Apakah Anda yakin ingin memproses pengajuan "{{ $submission->title ?: ($submission->workprogram ? $submission->workprogram->title : 'N/A') }}"?
+            </flux:subheading>
+        </div>
+
+        <div class="flex gap-2">
+            <flux:spacer />
+            <flux:modal.close>
+                <flux:button variant="ghost">Batal</flux:button>
+            </flux:modal.close>
+            <flux:button wire:click="process">Proses Pengajuan</flux:button>
+        </div>
+    </flux:modal>
+
+    <!-- Approval Modal -->
+    <flux:modal name="approve-submission" class="space-y-6">
+        <div>
+            <flux:heading size="lg">Setujui Pengajuan Dana</flux:heading>
+            <flux:subheading>
+                Apakah Anda yakin ingin menyetujui pengajuan "{{ $submission->title ?: ($submission->workprogram ? $submission->workprogram->title : 'N/A') }}"?
+            </flux:subheading>
+        </div>
+
+        <div class="rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-900">
+            <p class="text-sm text-gray-600 dark:text-gray-400">Total Dana Diminta:</p>
+            <p class="text-lg font-bold text-green-600 dark:text-green-400">
+                Rp {{ number_format($submission->requested_amount, 0, ',', '.') }}
+            </p>
+        </div>
+
+        <div class="flex gap-2">
+            <flux:spacer />
+            <flux:modal.close>
+                <flux:button variant="ghost">Batal</flux:button>
+            </flux:modal.close>
+            <flux:button variant="primary" wire:click="approve">Setujui Pengajuan</flux:button>
+        </div>
+    </flux:modal>
+
+    <!-- Reject Modal -->
+    <flux:modal name="reject-submission" class="space-y-6">
+        <div>
+            <flux:heading size="lg">Tolak Pengajuan Dana</flux:heading>
+            <flux:subheading>
+                Apakah Anda yakin ingin menolak pengajuan "{{ $submission->title ?: ($submission->workprogram ? $submission->workprogram->title : 'N/A') }}"?
+                Pengajuan yang ditolak dapat direvisi dan diajukan kembali.
+            </flux:subheading>
+        </div>
+
+        <div class="flex gap-2">
+            <flux:spacer />
+            <flux:modal.close>
+                <flux:button variant="ghost">Batal</flux:button>
+            </flux:modal.close>
+            <flux:button variant="danger" wire:click="reject">Tolak Pengajuan</flux:button>
+        </div>
+    </flux:modal>
 </div>

@@ -1,8 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 42" {{ $attributes }}>
-    <path 
-        fill="currentColor" 
-        fill-rule="evenodd" 
-        clip-rule="evenodd"
-        d="M17.2 5.633 8.6.855 0 5.633v26.51l16.2 9 16.2-9v-8.442l7.6-4.223V9.856l-8.6-4.777-8.6 4.777V18.3l-5.6 3.111V5.633ZM38 18.301l-5.6 3.11v-6.157l5.6-3.11V18.3Zm-1.06-7.856-5.54 3.078-5.54-3.079 5.54-3.078 5.54 3.079ZM24.8 18.3v-6.157l5.6 3.111v6.158L24.8 18.3Zm-1 1.732 5.54 3.078-13.14 7.302-5.54-3.078 13.14-7.3v-.002Zm-16.2 7.89 7.6 4.222V38.3L2 30.966V7.92l5.6 3.111v16.892ZM8.6 9.3 3.06 6.222 8.6 3.143l5.54 3.08L8.6 9.3Zm21.8 15.51-13.2 7.334V38.3l13.2-7.334v-6.156ZM9.6 11.034l5.6-3.11v14.6l-5.6 3.11v-14.6Z"
-    />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" {{ $attributes }}>
+    <!-- Logo Muhammadiyah - Matahari dengan 12 sinar -->
+    <g fill="currentColor">
+        <!-- Lingkaran tengah (matahari) -->
+        <circle cx="50" cy="50" r="18"/>
+        
+        <!-- 12 Sinar Matahari -->
+        <!-- Sinar atas -->
+        <polygon points="50,5 46,22 54,22"/>
+        <!-- Sinar kanan atas 1 -->
+        <polygon points="72.5,13.4 62,27 68,31"/>
+        <!-- Sinar kanan atas 2 -->
+        <polygon points="86.6,27.5 69,38 73,44"/>
+        <!-- Sinar kanan -->
+        <polygon points="95,50 78,46 78,54"/>
+        <!-- Sinar kanan bawah 1 -->
+        <polygon points="86.6,72.5 73,56 69,62"/>
+        <!-- Sinar kanan bawah 2 -->
+        <polygon points="72.5,86.6 68,69 62,73"/>
+        <!-- Sinar bawah -->
+        <polygon points="50,95 54,78 46,78"/>
+        <!-- Sinar kiri bawah 1 -->
+        <polygon points="27.5,86.6 38,73 32,69"/>
+        <!-- Sinar kiri bawah 2 -->
+        <polygon points="13.4,72.5 31,62 27,56"/>
+        <!-- Sinar kiri -->
+        <polygon points="5,50 22,54 22,46"/>
+        <!-- Sinar kiri atas 1 -->
+        <polygon points="13.4,27.5 27,44 31,38"/>
+        <!-- Sinar kiri atas 2 -->
+        <polygon points="27.5,13.4 32,31 38,27"/>
+    </g>
 </svg>
