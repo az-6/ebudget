@@ -127,11 +127,11 @@ php artisan db:seed
 **Default Users:**
 | Username | Email | Password | Role |
 |----------|-------|----------|------|
-| superadmin | superadmin@example.com | password | Super Admin |
-| pimpinan1 | pimpinan1@example.com | password | Pimpinan |
-| adminmajelis1 | adminmajelis1@example.com | password | Admin Majelis |
-| ketuabidang1 | ketuabidang1@example.com | password | Ketua Bidang |
-| anggota1 | anggota1@example.com | password | Anggota |
+| superadmin | superadmin@ebudget.com | password | Super Admin |
+| pimpinan | pimpinan@ebudget.com | password | Pimpinan |
+| admin1 | admin1@ebudget.com | password | Admin Majelis |
+| ketua1 | ketua1@ebudget.com | password | Ketua Bidang |
+| anggota1 | anggota1@ebudget.com | password | Anggota |
 
 ### 5. Build Assets
 
@@ -166,7 +166,7 @@ Aplikasi akan berjalan di: **http://localhost:8000**
 ### Default Credentials
 
 ```
-Email: superadmin@example.com
+Email: superadmin@ebudget.com
 Password: password
 ```
 

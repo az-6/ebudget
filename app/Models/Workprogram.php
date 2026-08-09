@@ -15,16 +15,25 @@ class Workprogram extends Model
 
     protected $fillable = [
         'majelis_id',
+        'code',
         'title',
         'description',
+        'objective',
         'budget',
+        'start_date',
+        'end_date',
         'implementation_date',
         'status',
+        'approved_by',
+        'approved_at',
     ];
 
     protected $casts = [
+        'start_date' => 'date',
+        'end_date' => 'date',
         'implementation_date' => 'date',
         'budget' => 'double',
+        'approved_at' => 'datetime',
     ];
 
     /**
