@@ -26,9 +26,9 @@
 
     <div class="min-h-screen relative flex items-center justify-center md:justify-end overflow-hidden">
         
-        <div class="absolute inset-0 z-0">
+        <div class="absolute inset-0 z-0 overflow-hidden">
             <img 
-                src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=2072&auto=format&fit=crop" 
+                src="{{ asset('assets/pcm_sukajadi_HD.png') }}" 
                 alt="Background" 
                 class="w-full h-full object-cover"
             >
